@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: purchase-bot
+    runtime: docker
+    repo: https://github.com/Sergeiru80/purchase-bot
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_TELEGRAM_ID
+        sync: false
+      - key: DB_HOST
+        fromDatabase:
+          name: purchase-bot-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: purchase-bot-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: purchase-bot-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: purchase-bot-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: purchase-bot-db
+          property: password
+      - key: PYTHONPATH
+        value: /app
+      - key: BOT_SKIP_UPDATES
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: LOG_FORMAT
+        value: text
+      - key: SUBSCRIPTION_ENABLED
+        value: "false"
+      - key: TEST_MODE
+        value: "false"
+      - key: REDIS_HOST
+        value: ""
+
+databases:
+  - name: purchase-bot-db
+    plan: free
+    databaseName: purchase_bot
+    user: purchase_bot

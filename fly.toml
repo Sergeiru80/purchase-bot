@@ -1,0 +1,50 @@
+app = "purchase-bot"
+primary_region = "ams"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 8080
+  [[services.ports]]
+    port = 8080
+    handlers = ["http"]
+
+[env]
+  PYTHONPATH = "/app"
+  PYTHONDONTWRITEBYTECODE = "1"
+  PYTHONUNBUFFERED = "1"
+  BOT_WEBHOOK_URL = ""
+  BOT_WEBHOOK_PATH = "/webhook"
+  BOT_SKIP_UPDATES = "true"
+  LOG_LEVEL = "INFO"
+  LOG_FORMAT = "json"
+  DB_HOST = "purchase-bot-db.internal"
+  DB_PORT = "5432"
+  DB_NAME = "purchase_bot"
+  REDIS_HOST = ""
+  REDIS_PORT = "6379"
+  REDIS_DB = "0"
+  REFERRAL_BONUS_TYPE = "promo"
+  REFERRAL_BONUS_VALUE = "50"
+  REFERRAL_MIN_ORDER_SUM = "0"
+  REFERRAL_MAX_COUNT = "10"
+  BACKUP_DIR = "/app/backups"
+  BACKUP_RETENTION_DAYS = "7"
+  SUBSCRIPTION_ENABLED = "false"
+  TEST_MODE = "false"
+  TEST_USERS_JSON = "[]"
+  CARD_NUMBER = ""
+  PICKUP_ADDRESS = ""
+  PICKUP_TIME = ""
+  MIN_ORDER_SUM = "0"
+  MIN_QUANTITY_PER_ITEM = "0"

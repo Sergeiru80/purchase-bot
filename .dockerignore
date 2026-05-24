@@ -1,0 +1,10 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+.env
+.env.example
+docker-compose.yml
+ТЗ_v2.1_Доработанное.txt
+backups/
+logs/

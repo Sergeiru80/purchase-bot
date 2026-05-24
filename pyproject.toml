@@ -1,0 +1,27 @@
+[project]
+name = "purchase-bot"
+version = "2.1.0"
+description = "Telegram bot for joint purchases management"
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.18.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30.0",
+    "alembic>=1.14.1",
+    "redis>=5.2.1",
+    "openpyxl>=3.1.5",
+    "python-dotenv>=1.1.0",
+    "pydantic>=2.10.4",
+    "pydantic-settings>=2.7.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
